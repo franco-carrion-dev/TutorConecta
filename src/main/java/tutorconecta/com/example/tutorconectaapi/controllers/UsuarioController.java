@@ -56,6 +56,7 @@ public class UsuarioController {
     }
 
     @GetMapping("/tutores/buscar")
+    @PreAuthorize("hasRole('ADMIN')")
     @Operation(summary = "Query con Filtro: Buscar tutores por nombre")
     public ResponseEntity<List<UsuarioResponseDTO>> buscarTutoresPorNombre(@RequestParam String nombre) {
         List<UsuarioResponseDTO> tutores = usuarioService.buscarTutorPorNombre(nombre);
