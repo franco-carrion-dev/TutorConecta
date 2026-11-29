@@ -66,12 +66,14 @@ public class UsuarioController {
     }
 
     @PostMapping
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<UsuarioResponseDTO> crearUsuario(@Valid @RequestBody UsuarioRequestDTO request) {
         UsuarioResponseDTO creado = usuarioService.crear(request);
         return ResponseEntity.created(URI.create("/api/usuarios/" + creado.getIdUsuario())).body(creado);
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<UsuarioResponseDTO> obtenerPorId(@PathVariable Long id) {
         try {
             return ResponseEntity.ok(usuarioService.buscarPorId(id));
@@ -81,6 +83,7 @@ public class UsuarioController {
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<UsuarioResponseDTO> actualizarUsuario(
             @PathVariable Long id, @Valid @RequestBody UsuarioRequestDTO request) {
         try {
@@ -91,6 +94,7 @@ public class UsuarioController {
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<Void> eliminarUsuario(@PathVariable Long id) {
         try {
             usuarioService.eliminar(id);

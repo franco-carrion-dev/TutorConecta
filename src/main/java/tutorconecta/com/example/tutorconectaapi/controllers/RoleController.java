@@ -33,6 +33,7 @@ public class RoleController {
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasRole('ADMIN')")
     @Operation(summary = "Buscar rol por ID")
     public ResponseEntity<Role> buscarPorId(@PathVariable Long id) {
         return roleRepository.findById(id).map(ResponseEntity::ok)
@@ -70,7 +71,8 @@ public class RoleController {
         return ResponseEntity.noContent().build();
     }
 
-@GetMapping("/reporte/usuarios-por-rol")
+    @GetMapping("/reporte/usuarios-por-rol")
+    @PreAuthorize("hasRole('ADMIN')")
     @Operation(summary = "Reporte: total de usuarios por rol (activos e inactivos)")
     public ResponseEntity<List<UsuariosPorRolDTO>> reporteUsuariosPorRol() {
         List<UsuariosPorRolDTO> lista = roleRepository.contarUsuariosPorRol().stream()
@@ -80,6 +82,7 @@ public class RoleController {
     }
 
     @GetMapping("/reporte/porcentaje-por-rol")
+    @PreAuthorize("hasRole('ADMIN')")
     @Operation(summary = "Reporte: porcentaje de usuarios por rol")
     public ResponseEntity<List<PorcentajeRolDTO>> reportePorcentajePorRol() {
         List<PorcentajeRolDTO> lista = roleRepository.porcentajeUsuariosPorRol().stream()
