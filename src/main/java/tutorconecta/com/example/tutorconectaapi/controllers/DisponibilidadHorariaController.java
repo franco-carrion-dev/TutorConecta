@@ -13,6 +13,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
@@ -31,6 +32,7 @@ public class DisponibilidadHorariaController {
         this.mapper = mapper;
     }
 
+    @PreAuthorize("hasAnyRole('TUTOR','ADMIN')")
     @PostMapping
     @Operation(summary = "Crear una disponibilidad horaria")
     public ResponseEntity<DisponibilidadHorariaResponseDTO> crear(
@@ -78,6 +80,7 @@ public class DisponibilidadHorariaController {
         return ResponseEntity.ok(disponibilidades);
     }
 
+    @PreAuthorize("hasAnyRole('TUTOR','ADMIN')")
     @PutMapping("/{id}")
     @Operation(summary = "Actualizar una disponibilidad horaria")
     public ResponseEntity<DisponibilidadHorariaResponseDTO> actualizar(
@@ -89,6 +92,7 @@ public class DisponibilidadHorariaController {
         }
     }
 
+    @PreAuthorize("hasAnyRole('TUTOR','ADMIN')")
     @DeleteMapping("/{id}")
     @Operation(summary = "Eliminar una disponibilidad horaria")
     public ResponseEntity<Void> eliminar(@PathVariable Long id) {
@@ -100,12 +104,14 @@ public class DisponibilidadHorariaController {
         }
     }
 
-@GetMapping("/reporte/horas-por-dia")
+    @PreAuthorize("hasRole('ADMIN')")
+    @GetMapping("/reporte/horas-por-dia")
     @Operation(summary = "Reporte: horas disponibles por día de la semana")
     public ResponseEntity<List<HorasPorDiaDTO>> reporteHorasPorDia() {
         return ResponseEntity.ok(disponibilidadHorariaService.reporteHorasPorDia());
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/reporte/horas-por-tutor")
     @Operation(summary = "Reporte: horas disponibles a la semana por tutor")
     public ResponseEntity<List<HorasPorTutorDTO>> reporteHorasPorTutor() {
