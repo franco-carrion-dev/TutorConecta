@@ -13,6 +13,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
@@ -30,6 +31,7 @@ public class ReporteProgresoController {
         this.mapper = mapper;
     }
 
+    @PreAuthorize("hasAnyRole('TUTOR','ADMIN')")
     @PostMapping
     @Operation(summary = "Crear un reporte de progreso")
     public ResponseEntity<ReporteProgresoResponseDTO> crear(
@@ -69,6 +71,7 @@ public class ReporteProgresoController {
                 .stream().map(mapper::toReporteResponseDTO).toList());
     }
 
+    @PreAuthorize("hasAnyRole('TUTOR','ADMIN')")
     @PutMapping("/{id}")
     @Operation(summary = "Actualizar un reporte de progreso")
     public ResponseEntity<ReporteProgresoResponseDTO> actualizar(
@@ -80,6 +83,7 @@ public class ReporteProgresoController {
         }
     }
 
+    @PreAuthorize("hasAnyRole('TUTOR','ADMIN')")
     @DeleteMapping("/{id}")
     @Operation(summary = "Eliminar un reporte de progreso")
     public ResponseEntity<Void> eliminar(@PathVariable Long id) {
@@ -91,12 +95,14 @@ public class ReporteProgresoController {
         }
     }
 
-@GetMapping("/reporte/por-nivel")
+    @PreAuthorize("hasRole('ADMIN')")
+    @GetMapping("/reporte/por-nivel")
     @Operation(summary = "Reporte: cantidad de reportes por nivel de progreso")
     public ResponseEntity<List<ProgresoPorNivelDTO>> reportePorNivel() {
         return ResponseEntity.ok(reporteProgresoService.reportePorNivel());
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/reporte/por-materia")
     @Operation(summary = "Reporte: cantidad de reportes de progreso por materia")
     public ResponseEntity<List<MateriaCantidadDTO>> reportePorMateria() {
